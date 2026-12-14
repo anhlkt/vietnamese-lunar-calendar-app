@@ -1,0 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_background" android:orientation="vertical" android:gravity="center">
+    <TextClock android:id="@+id/widget_time" style="@style/WidgetInk.Bold"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:format12Hour="HH:mm" android:format24Hour="HH:mm" android:textColor="#812E24" android:textSize="23sp" />
+    <TextClock android:id="@+id/widget_date" style="@style/WidgetInk.Bold"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:timeZone="GMT+07:00" android:format12Hour="dd/MM" android:format24Hour="dd/MM"
+        android:textColor="#25201E" android:textSize="14sp" />
+    <TextView android:id="@+id/lunar_date" style="@style/WidgetInk.Bold"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#812E24" android:textSize="12sp" />
+</LinearLayout>

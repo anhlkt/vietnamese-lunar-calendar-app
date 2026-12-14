@@ -1,0 +1,17 @@
+<resources>
+    <style name="WidgetInk">
+        <item name="android:textStyle">normal</item>
+    </style>
+    <style name="WidgetInk.Bold">
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="WidgetInk.Halo">
+        <item name="android:shadowColor">#FF101010</item>
+        <item name="android:shadowRadius">3.5</item>
+        <item name="android:shadowDx">0</item>
+        <item name="android:shadowDy">0.7</item>
+    </style>
+    <style name="WidgetInk.Halo.Bold">
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>
