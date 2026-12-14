@@ -193,3 +193,6 @@ Cập nhật khối này sau mỗi phiên triển khai. Không đánh dấu đ�
 | Việc đầu tiên cho phiên sau | Mở khóa Xiaomi, kiểm tra bố cục ba tab, icon trên launcher, luồng mở lần đầu, Để sau, mở lại cài đặt và thêm cả hai widget lên launcher |
 
 Widget 2×1 và 2×2 đã có tùy chọn nền trong suốt và chữ đậm dùng chung, lưu ở Tiện ích → Cài đặt. Chế độ trong suốt dùng chữ trắng và bóng tối sát nét. Build, lint và test lõi thành công; APK cập nhật trên Xiaomi qua ADB, chưa xác minh độ tương phản trên hình nền launcher thực tế.
+
+Bản kế tiếp thêm widget dọc 2×3, bố cục ngang cho 2×1, tùy chọn lót nền tối ngay sau chữ và hiệu ứng chuyển số ngày ở màn Hôm nay. Nút về hôm nay có vùng chạm cao tối thiểu 48 dp. Đã build APK debug, chạy lint và tác vụ test lõi thành công. Chưa cài bản này lên Xiaomi do danh sách thiết bị ADB trống. Khi kết nối lại, kiểm tra widget đang có sau nâng cấp, thêm 2×3 từ launcher và thử bật/tắt nền lót trên hình nền sáng.
+Widget 2×1 hiện phủ toàn vùng nội dung launcher cấp; đồng hồ và hai dòng ngày chia cột theo tỉ lệ, chữ tự điều chỉnh kích thước. Build debug và lint đạt, cài cập nhật thành công trên Xiaomi. Chưa đo trực tiếp kích thước hiển thị qua cây truy cập launcher.

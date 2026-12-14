@@ -46,4 +46,8 @@
     <string name="widget_settings">Widget màn hình chính</string>
     <string name="widget_transparent">Nền trong suốt</string>
     <string name="widget_bold">Chữ đậm</string>
+    <string name="widget_tall">Lịch 2×3</string>
+    <string name="widget_contrast">Lót nền tối dưới chữ</string>
+    <string name="widget_short_lunar">Âm %1$d/%2$d</string>
+    <string name="widget_short_leap">Âm %1$d/%2$d nhuận</string>
 </resources>

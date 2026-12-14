@@ -3,6 +3,8 @@ package vn.lich.app
 import android.app.DatePickerDialog
 import android.content.Context
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
@@ -169,6 +171,9 @@ private fun WidgetAppearanceSettings() {
     }
     Text(stringResource(R.string.widget_settings), fontWeight = FontWeight.Bold)
     WidgetToggle(R.string.widget_transparent, appearance.transparent) { update(appearance.copy(transparent = it)) }
+    if (appearance.transparent) WidgetToggle(R.string.widget_contrast, appearance.contrast) {
+        update(appearance.copy(contrast = it))
+    }
     WidgetToggle(R.string.widget_bold, appearance.bold) { update(appearance.copy(bold = it)) }
 }
 
@@ -201,15 +206,25 @@ private fun TodayPage(date: LocalDate, today: LocalDate, select: (LocalDate) -> 
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = height),
             horizontalAlignment = Alignment.CenterHorizontally) {
             Spacer(Modifier.height((height * .055f).coerceIn(14.dp, 42.dp)))
-            Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.primaryContainer) {
-                TextButton(onClick = reset) {
-                    Text(stringResource(if (date == today) R.string.today else R.string.back_today), fontWeight = FontWeight.Bold)
+            Surface(onClick = reset, shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.primary) {
+                Row(Modifier.widthIn(min = 132.dp).heightIn(min = 48.dp).padding(horizontal = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    Icon(painterResource(R.drawable.ic_calendar), null, Modifier.size(18.dp))
+                    Text(stringResource(if (date == today) R.string.today else R.string.back_today),
+                        style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
                 }
             }
+            Spacer(Modifier.height(10.dp))
             Text(weekday(date), fontSize = 33.sp, fontWeight = FontWeight.Bold)
             Text(stringResource(R.string.solar_month, date.monthValue, date.year), fontSize = 20.sp)
             TextButton(onClick = { pickSolar(context, date, select) }) {
-                Text(date.dayOfMonth.toString(), fontSize = 126.sp, lineHeight = 136.sp, fontWeight = FontWeight.Black)
+                Crossfade(date.dayOfMonth, animationSpec = tween(160), label = "selected day") { day ->
+                    Box(Modifier.widthIn(min = 172.dp), contentAlignment = Alignment.Center) {
+                        Text(day.toString(), fontSize = 126.sp, lineHeight = 136.sp, fontWeight = FontWeight.Black)
+                    }
+                }
             }
             Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.primaryContainer) {
                 Text(lunarName(lunar), Modifier.padding(horizontal = 18.dp, vertical = 7.dp),

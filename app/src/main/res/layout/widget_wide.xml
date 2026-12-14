@@ -1,11 +1,7 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="@drawable/widget_background" android:orientation="vertical" android:gravity="center">
-    <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:format12Hour="HH:mm" android:format24Hour="HH:mm" android:textColor="#812E24" android:textSize="23sp" />
-    <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:timeZone="GMT+07:00" android:format12Hour="dd/MM" android:format24Hour="dd/MM"
-        android:textColor="#25201E" android:textSize="14sp" />
-    <TextView android:id="@+id/lunar_date" android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:textColor="#812E24" android:textSize="12sp" />
-</LinearLayout>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_background">
+  <LinearLayout android:id="@+id/widget_panel" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:baselineAligned="false" android:paddingHorizontal="3dp" android:paddingVertical="2dp">
+    <TextClock style="@style/WidgetInk.Halo" android:id="@+id/widget_time" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.35" android:gravity="center" android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="10sp" android:autoSizeMaxTextSize="60sp" android:autoSizeStepGranularity="1sp" android:format12Hour="HH:mm" android:format24Hour="HH:mm" android:textColor="#812E24" android:includeFontPadding="false" android:textSize="24sp" />
+    <TextClock style="@style/WidgetInk.Halo" android:id="@+id/widget_date" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="36sp" android:autoSizeStepGranularity="1sp" android:gravity="center" android:timeZone="GMT+07:00" android:format12Hour="dd/MM/yyyy" android:format24Hour="dd/MM/yyyy" android:textColor="#25201E" android:includeFontPadding="false" android:textSize="15sp" />
+    <TextView style="@style/WidgetInk.Halo" android:id="@+id/lunar_date" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="26sp" android:autoSizeStepGranularity="1sp" android:gravity="center" android:textColor="#812E24" android:includeFontPadding="false" android:textSize="14sp" />
+  </LinearLayout>
+</FrameLayout>
