@@ -4,6 +4,8 @@
 
 ## 1. Cách bắt đầu phiên làm việc
 
+**Quy tắc Git** Dùng danh tính Git do người dùng cấu hình. Không thêm dòng `Co-authored-by:` hoặc chữ ký đồng tác giả của trợ lý vào commit. Khi clone mới, chạy `git config --local core.hooksPath .githooks` để bật kiểm tra thông điệp commit.
+
 1. Đọc yêu cầu mới nhất của người dùng và hướng dẫn trong repo. Trao đổi bằng tiếng Việt, đặt tên mã nguồn bằng tiếng Anh.
 2. Kiểm tra cấu trúc thư mục, `git status --short` nếu có Git, Gradle Wrapper, phiên bản JDK, Android SDK và các bài kiểm thử hiện có. Giữ nguyên thay đổi chưa commit của người dùng.
 3. Nếu repo trống, bắt đầu M01. Nếu đã có code, đối chiếu bảng mốc ở mục 3, chạy kiểm thử liên quan và tiếp tục từ tiêu chí đầu tiên chưa đạt. Nếu người dùng chỉ định một nhiệm vụ cụ thể, ưu tiên nhiệm vụ đó.
