@@ -1,25 +1,19 @@
 package vn.lich.app
 
 import android.app.DatePickerDialog
+import kotlinx.coroutines.launch
 import android.content.Context
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -27,6 +21,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -38,7 +34,7 @@ import vn.lich.calendar.VietnamCalendar
 internal val vermilion = Color(0xFFB63627)
 private val themeLabels = listOf(R.string.system_theme, R.string.light_theme, R.string.dark_theme)
 private val ThemeChoice = compositionLocalOf { 0 }
-private val NightPalette = compositionLocalOf { false }
+internal val NightPalette = compositionLocalOf { false }
 private val ChangeTheme = compositionLocalOf<(Int) -> Unit> { {} }
 internal val numericDate = DateTimeFormatter.ofPattern("dd/MM/uuuu", Locale.ROOT)
 
@@ -100,44 +96,49 @@ internal fun pickSolar(context: Context, initial: LocalDate, select: (LocalDate)
 
 @Composable
 fun CalendarHome(today: LocalDate, xiaomi: Boolean, backgroundSettings: () -> Unit) {
-    var tab by rememberSaveable { mutableIntStateOf(0) }
+    var managing by rememberSaveable { mutableStateOf(false) }
     var selected by rememberSaveable { mutableStateOf<Long?>(null) }
     var settings by rememberSaveable { mutableStateOf(false) }
     val date = selected?.let(LocalDate::ofEpochDay) ?: today
     val select: (LocalDate) -> Unit = { if (it in VietnamCalendar.supported) selected = it.toEpochDay() }
-    val labels = listOf(R.string.today, R.string.month_tab, R.string.tools)
-    val icons = listOf(R.drawable.ic_calendar, R.drawable.ic_month, R.drawable.ic_layers)
-    val pages = rememberSaveableStateHolder()
-    BackHandler(tab != 0 && !settings) { tab = 0 }
+    val scroll = rememberScrollState()
+    val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+    val dao = remember { EventDatabase.get(context.applicationContext).events() }
+    val events by remember(dao) { dao.observe() }.collectAsState(emptyList())
+    BackHandler(managing && !settings) { managing = false }
     Scaffold(topBar = {
         Row(Modifier.fillMaxWidth().background(if (NightPalette.current) MaterialTheme.colorScheme.surface else vermilion).statusBarsPadding().heightIn(min = 60.dp)
             .padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically) {
             CompositionLocalProvider(LocalContentColor provides Color.White) {
-                Glyph(R.drawable.ic_calendar)
-                Text(stringResource(R.string.brand), Modifier.weight(1f).padding(horizontal = 14.dp),
-                    fontSize = 21.sp, fontWeight = FontWeight.SemiBold)
-                Glyph(R.drawable.ic_offline, stringResource(R.string.offline))
-            }
-        }
-    }, bottomBar = {
-        HorizontalDivider()
-        NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-            labels.forEachIndexed { index, label ->
-                NavigationBarItem(selected = tab == index, onClick = { tab = index },
-                    icon = { Glyph(icons[index]) }, label = { Text(stringResource(label)) },
-                    colors = NavigationBarItemDefaults.colors(indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                        selectedIconColor = MaterialTheme.colorScheme.primary, selectedTextColor = MaterialTheme.colorScheme.primary))
+                if (!managing) {
+                    TextButton(onClick = { pickSolar(context, date.coerceIn(VietnamCalendar.supported), select) },
+                        modifier = Modifier.weight(1f)) {
+                        Text(stringResource(R.string.grid_month, date.monthValue, date.year),
+                            color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    }
+                    OutlinedButton(onClick = { selected = null; scope.launch { scroll.animateScrollTo(0) } }, border = BorderStroke(1.dp, Color.White.copy(alpha = .65f)),
+                        contentPadding = PaddingValues(horizontal = 12.dp)) {
+                        Text(stringResource(R.string.today), color = Color.White)
+                    }
+                } else {
+                    val backLabel = stringResource(R.string.calendar_tab)
+                    IconButton(onClick = { managing = false }) {
+                        Text("‹", Modifier.semantics { contentDescription = backLabel }, fontSize = 30.sp)
+                    }
+                    Text(stringResource(R.string.events_tab), Modifier.weight(1f), fontSize = 21.sp, fontWeight = FontWeight.Bold)
+                }
+                IconButton(onClick = { settings = true }) {
+                    Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.settings))
+                }
             }
         }
     }) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
-            if (date !in VietnamCalendar.supported && tab == 0) Text(stringResource(R.string.outside_calendar))
-            else when (tab) {
-                0 -> TodayPage(date, today, select) { selected = null }
-                1 -> MonthPage(date.coerceIn(VietnamCalendar.supported), today, select)
-                2 -> pages.SaveableStateProvider("converter") {
-                    ConverterPage(date.coerceIn(VietnamCalendar.supported)) { settings = true }
-                }
+            when {
+                managing -> EventPage(date.coerceIn(VietnamCalendar.supported), today, events, dao, select)
+                date !in VietnamCalendar.supported -> Text(stringResource(R.string.outside_calendar))
+                else -> MonthPage(date, today, scroll, events, dao, select) { managing = true }
             }
         }
     }
@@ -175,6 +176,13 @@ private fun WidgetAppearanceSettings() {
         update(appearance.copy(contrast = it))
     }
     WidgetToggle(R.string.widget_bold, appearance.bold) { update(appearance.copy(bold = it)) }
+    Text(stringResource(R.string.widget_ink), fontWeight = FontWeight.SemiBold)
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        WidgetInk.entries.forEach { ink ->
+            FilterChip(selected = appearance.ink == ink, onClick = { update(appearance.copy(ink = ink)) },
+                label = { Text(stringResource(ink.label)) })
+        }
+    }
 }
 
 @Composable
@@ -183,56 +191,5 @@ private fun WidgetToggle(label: Int, checked: Boolean, change: (Boolean) -> Unit
         onValueChange = change), verticalAlignment = Alignment.CenterVertically) {
         Text(stringResource(label), Modifier.weight(1f))
         Switch(checked = checked, onCheckedChange = null)
-    }
-}
-
-@Composable
-private fun TodayPage(date: LocalDate, today: LocalDate, select: (LocalDate) -> Unit, reset: () -> Unit) {
-    val lunar = VietnamCalendar.toLunar(date)
-    val context = LocalContext.current
-    BoxWithConstraints(Modifier.fillMaxSize().pointerInput(date) {
-        var distance = 0f
-        detectHorizontalDragGestures(onDragStart = { distance = 0f }, onDragEnd = {
-            if (kotlin.math.abs(distance) > 48.dp.toPx()) select(date.plusDays(if (distance < 0) 1 else -1))
-        }) { _, delta -> distance += delta }
-    }) {
-        val height = maxHeight
-        val night = NightPalette.current
-        Image(painterResource(if (night) R.drawable.landscape_night else R.drawable.landscape_day), null,
-            Modifier.matchParentSize(), contentScale = ContentScale.Crop)
-        val sky = if (night) MaterialTheme.colorScheme.background else Color(0xFFFFF5E8)
-        Box(Modifier.matchParentSize().background(Brush.verticalGradient(
-            0f to sky.copy(alpha = .42f), .48f to sky.copy(alpha = .30f), .78f to Color.Transparent)))
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = height),
-            horizontalAlignment = Alignment.CenterHorizontally) {
-            Spacer(Modifier.height((height * .055f).coerceIn(14.dp, 42.dp)))
-            Surface(onClick = reset, shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.primary) {
-                Row(Modifier.widthIn(min = 132.dp).heightIn(min = 48.dp).padding(horizontal = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    Icon(painterResource(R.drawable.ic_calendar), null, Modifier.size(18.dp))
-                    Text(stringResource(if (date == today) R.string.today else R.string.back_today),
-                        style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
-                }
-            }
-            Spacer(Modifier.height(10.dp))
-            Text(weekday(date), fontSize = 33.sp, fontWeight = FontWeight.Bold)
-            Text(stringResource(R.string.solar_month, date.monthValue, date.year), fontSize = 20.sp)
-            TextButton(onClick = { pickSolar(context, date, select) }) {
-                Crossfade(date.dayOfMonth, animationSpec = tween(160), label = "selected day") { day ->
-                    Box(Modifier.widthIn(min = 172.dp), contentAlignment = Alignment.Center) {
-                        Text(day.toString(), fontSize = 126.sp, lineHeight = 136.sp, fontWeight = FontWeight.Black)
-                    }
-                }
-            }
-            Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.primaryContainer) {
-                Text(lunarName(lunar), Modifier.padding(horizontal = 18.dp, vertical = 7.dp),
-                    color = MaterialTheme.colorScheme.primary, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-            }
-            Text(yearName(lunar.year), Modifier.padding(6.dp), fontSize = 20.sp)
-            if (lunar.month == 1 && lunar.day == 1 && !lunar.isLeapMonth)
-                Text(stringResource(R.string.tet), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-        }
     }
 }

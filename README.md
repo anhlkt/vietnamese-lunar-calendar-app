@@ -1,22 +1,62 @@
-# Lịch Âm Dương Việt Nam
+﻿# Lịch Âm Dương Việt Nam
 
-Khung Android Kotlin/Compose gồm ứng dụng `:app` và lõi Kotlin/JVM `:core:calendar`. Màn hình khởi động hiển thị ngày dương theo UTC+7.
+Tra ngày âm, đổi ngày hai chiều và theo dõi sự kiện cá nhân trên Android. Ứng dụng hoạt động **offline**, lưu sự kiện trên thiết bị và dùng giờ Việt Nam (UTC+7) để xác định ngày lịch.
 
-## Chạy trên Windows
+**[Tải APK 0.1 cho Android](https://github.com/anhlkt/vietnamese-lunar-calendar-app/raw/refs/heads/main/apk/lich-am-duong-0.1-debug.apk)** · Bản thử nghiệm debug · 9,43 MB · Android 8.0 trở lên
 
-Cài JDK 17, Android SDK Platform 35 và đặt ANDROID_HOME tới thư mục SDK. Từ thư mục gốc chạy:
+## Cài đặt
+
+1. Mở liên kết tải APK trên điện thoại rồi mở tệp trong thư mục **Tải xuống**.
+2. Nếu Android yêu cầu, cho phép trình duyệt hoặc trình quản lý tệp cài ứng dụng từ nguồn này.
+3. Chọn **Cài đặt** hoặc **Cập nhật**, sau đó mở **Lịch Âm Dương**.
+
+Nếu Android báo xung đột chữ ký, hãy giữ bản đã cài để bảo toàn sự kiện cá nhân. Gỡ ứng dụng có thể xóa dữ liệu cục bộ.
+
+<details>
+<summary>Kiểm tra tệp APK</summary>
+
+- Tệp [lich-am-duong-0.1-debug.apk](apk/lich-am-duong-0.1-debug.apk)
+- Mã ứng dụng `vn.lich.app`
+- SHA-256 `99376795610BD77B28628324C8DC4673EF94CB15997385A56BC39D993406F01A`
+
+</details>
+
+## Sử dụng
+
+| Bạn muốn | Thao tác |
+|---|---|
+| Xem ngày âm | Chạm một ngày trong lưới tháng. Thẻ phía trên hiển thị thứ, ngày dương, ngày âm và Can Chi năm. Chạm thẻ để xem chi tiết. |
+| Tra ngày khác | Vuốt ngang để chuyển tháng, chạm tiêu đề tháng để chọn ngày hoặc nhấn **Hôm nay** để quay lại. |
+| Đổi âm ↔ dương | Chọn **Đổi ngày** dưới lưới tháng. Khi nhập ngày âm, chọn tháng nhuận nếu năm đó có hai tháng cùng số. |
+| Tính ngày | Mở **Tiện ích** để tính khoảng cách giữa hai ngày hoặc cộng, trừ số ngày từ ngày đã chọn. |
+| Thêm sự kiện | Chọn ngày rồi nhấn **+** ở mục **Sự kiện trong ngày**. Có thể nhập ngày âm hoặc dương, thêm ghi chú và phân loại sinh nhật, ngày giỗ hoặc sự kiện khác. |
+| Quản lý sự kiện | Chạm sự kiện để sửa hoặc xóa. Chọn **Xem tất cả** cạnh **Sắp tới** để tìm theo tên, ghi chú hoặc lọc theo ngày. |
+| Đổi giao diện | Chạm bánh răng ở góc trên bên phải để chọn sáng, tối hoặc theo hệ thống. |
+
+Màn hình chính đếm ngược tối đa 5 sự kiện sắp tới. Phiên bản 0.1 lưu sự kiện theo từng lần. Lịch lặp, thông báo nhắc và đồng bộ Google Calendar thuộc kế hoạch phát triển tiếp theo.
+
+## Widget màn hình chính
+
+Nhấn giữ vùng trống trên màn hình chính → **Widget** → **Lịch Âm Dương**. Chọn cỡ **2×1**, **2×2** hoặc **2×3**. Chạm widget để mở lịch tại ngày hôm nay.
+
+- Đồng hồ hiển thị giờ thiết bị theo định dạng 24 giờ. Ngày âm và dương dùng UTC+7, kể cả khi bạn ở múi giờ khác.
+- Trong **Cài đặt → Widget màn hình chính**, chọn nền trong suốt, nền lót tương phản, chữ đậm và màu chữ tự động, đen hoặc trắng. Các cỡ widget dùng chung tùy chọn.
+- Trên Xiaomi, Redmi hoặc POCO, nếu widget cập nhật chậm sau khi khóa máy, mở **Cho phép hoạt động nền** trong cài đặt ứng dụng để xem hướng dẫn.
+
+## Phạm vi và kiểm chứng
+
+Lõi lịch hỗ trợ ngày dương từ **01/01/1900 đến 31/12/2100**. Quy ước UTC+7 cố định có thể dẫn đến khác biệt khi so với lịch sử dụng múi giờ khác.
+
+Kiểm thử chuyển đổi hai chiều bao phủ 73.414 ngày. Bốn ngày mẫu được đối chiếu độc lập, gồm thời điểm sóc gần nửa đêm, tháng nhuận, giao thừa và Tết. Xem [thuật toán](docs/ALGORITHM.md) và [dữ liệu đối chiếu](core/calendar/src/test/resources/lunar-reference.csv).
+
+## Dành cho lập trình viên
+
+Ứng dụng dùng Kotlin, Jetpack Compose, Material 3 và Room. Module `:core:calendar` chạy trên Kotlin/JVM. Module `:app` chứa giao diện, quản lý sự kiện và widget Android.
+
+Cài JDK 17 và Android SDK Platform 35, đặt `ANDROID_HOME` trỏ tới SDK. Chạy tại thư mục gốc trên Windows với PowerShell.
 
 ```powershell
 .\gradlew.bat :core:calendar:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
-.\gradlew.bat :app:installDebug
 ```
 
-Lệnh cài đặt cần thiết bị hoặc emulator đang kết nối. APK debug nằm ở `app/build/outputs/apk/debug/app-debug.apk` sau khi build thành công.
-
-## Phác thảo luồng MVP
-
-- **Hôm nay** mở đầu bằng ngày dương lớn, bên dưới là ngày âm và Can Chi. Vuốt để đổi ngày.
-- **Lịch tháng** dùng lưới bảy cột. Chọn ô ngày để xem chi tiết.
-- **Tiện ích** mở bộ đổi ngày hai chiều và dẫn tới Cài đặt.
-
-Ba mục dùng chung thanh điều hướng dưới. Lộ trình và tiêu chí nghiệm thu nằm trong AGENTS.md.
+Trên Linux hoặc macOS, dùng `./gradlew` thay cho `.\gradlew.bat`. Gradle tạo APK tại `app/build/outputs/apk/debug/app-debug.apk`. Để cài bản tự build lên thiết bị thử nghiệm, kết nối ADB rồi chạy `.\gradlew.bat :app:installDebug`.

@@ -18,6 +18,19 @@ import android.content.IntentFilter
 import vn.lich.calendar.vietnamToday
 
 class MainActivity : ComponentActivity() {
+    companion object {
+        const val OPEN_TODAY = "vn.lich.app.OPEN_TODAY"
+    }
+
+    private var widgetRequest by mutableIntStateOf(0)
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.action == OPEN_TODAY) {
+            today = vietnamToday(Clock.systemUTC())
+            widgetRequest++
+        }
+    }
     private var today by mutableStateOf(vietnamToday(Clock.systemUTC()))
     private val dateChanges = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -63,7 +76,9 @@ class MainActivity : ComponentActivity() {
                         startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
                     }) { Text(stringResource(R.string.open_settings)) } }
                 )
-                CalendarHome(today, showBackgroundSettings) { prompt = true }
+                key(widgetRequest) {
+                    CalendarHome(today, showBackgroundSettings) { prompt = true }
+                }
             }
         }
     }

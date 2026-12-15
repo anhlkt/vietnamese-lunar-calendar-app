@@ -18,8 +18,71 @@ import java.time.LocalDate
 import vn.lich.calendar.LunarDate
 import vn.lich.calendar.VietnamCalendar
 
+private enum class Tool { CONVERT, LIST, DISTANCE, OFFSET }
+
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun ConverterPage(initial: LocalDate, settings: () -> Unit) {
+internal fun CalendarTools(date: LocalDate) {
+    var tool by rememberSaveable { mutableStateOf<Tool?>(null) }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        FilledTonalButton(onClick = { tool = Tool.CONVERT }, modifier = Modifier.weight(1f)) {
+            Glyph(R.drawable.ic_swap)
+            Text(stringResource(R.string.convert), Modifier.padding(start = 8.dp))
+        }
+        OutlinedButton(onClick = { tool = Tool.LIST }, modifier = Modifier.weight(1f)) {
+            Glyph(R.drawable.ic_layers)
+            Text(stringResource(R.string.tools), Modifier.padding(start = 8.dp))
+        }
+    }
+    val active = tool ?: return
+    ModalBottomSheet(onDismissRequest = { tool = null },
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        if (active == Tool.CONVERT) {
+            ConverterPage(date)
+        } else {
+            Column(Modifier.fillMaxWidth().imePadding().verticalScroll(rememberScrollState()).padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                if (active == Tool.LIST) {
+                    Text(stringResource(R.string.tools), style = MaterialTheme.typography.headlineSmall)
+                    TextButton(onClick = { tool = Tool.DISTANCE }) { Text(stringResource(R.string.distance)) }
+                    TextButton(onClick = { tool = Tool.OFFSET }) { Text(stringResource(R.string.offset_days)) }
+                } else {
+                    TextButton(onClick = { tool = Tool.LIST }) { Text("‹ " + stringResource(R.string.tools)) }
+                    DateCalculation(date, active == Tool.DISTANCE)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DateCalculation(initial: LocalDate, distance: Boolean) {
+    val context = LocalContext.current
+    var start by rememberSaveable { mutableStateOf(initial) }
+    var end by rememberSaveable { mutableStateOf(initial) }
+    var offset by rememberSaveable { mutableStateOf("1") }
+    Text(stringResource(if (distance) R.string.distance else R.string.offset_days),
+        style = MaterialTheme.typography.titleLarge)
+    OutlinedButton(onClick = { pickSolar(context, start) { start = it } }) {
+        Text(start.format(numericDate))
+    }
+    if (distance) {
+        OutlinedButton(onClick = { pickSolar(context, end) { end = it } }) {
+            Text(end.format(numericDate))
+        }
+        Text(stringResource(R.string.day_count, kotlin.math.abs(start.toEpochDay() - end.toEpochDay())))
+    } else {
+        val result = offset.trim().toIntOrNull()?.let { start.plusDays(it.toLong()) }
+            ?.takeIf { it in VietnamCalendar.supported }
+        OutlinedTextField(offset, { offset = it }, label = { Text(stringResource(R.string.day_delta)) },
+            singleLine = true, isError = result == null)
+        if (result == null) Text(stringResource(R.string.invalid), color = MaterialTheme.colorScheme.error)
+        else Text(result.format(numericDate) + " · " + context.lunarLabel(result))
+    }
+}
+
+@Composable
+internal fun ConverterPage(initial: LocalDate) {
     var solar by rememberSaveable { mutableLongStateOf(initial.toEpochDay()) }
     var reverse by rememberSaveable { mutableStateOf(false) }
     val date = LocalDate.ofEpochDay(solar)
@@ -41,10 +104,6 @@ internal fun ConverterPage(initial: LocalDate, settings: () -> Unit) {
     val context = LocalContext.current
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Glyph(R.drawable.ic_layers)
-            Text(stringResource(R.string.tools), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-        }
         OutlinedCard(colors = CardDefaults.outlinedCardColors(containerColor = colors.surface)) {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -93,13 +152,6 @@ internal fun ConverterPage(initial: LocalDate, settings: () -> Unit) {
                         }
                     }
                 }
-            }
-        }
-        OutlinedCard(onClick = settings, colors = CardDefaults.outlinedCardColors(containerColor = colors.surface)) {
-            Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("⚙", fontSize = 23.sp)
-                Text(stringResource(R.string.settings), Modifier.weight(1f).padding(horizontal = 12.dp), fontWeight = FontWeight.Bold)
-                Text("›", fontSize = 24.sp)
             }
         }
     }
