@@ -112,9 +112,9 @@ Test hai chiều chỉ chứng minh tính nhất quán. Nếu chưa có nguồn 
 
 ## 6. Giao diện và hành vi
 
-Dùng thanh điều hướng dưới cùng. Ở MVP hiển thị Hôm nay, Lịch tháng và Tiện ích. Thêm Sự kiện ở giai đoạn 2. Cài đặt nằm trong Tiện ích.
+Dùng một màn Lịch tổng hợp. Thẻ ngày nằm trên lưới tháng. Đổi ngày và Tiện ích mở từ hai nút dưới lưới. Xem tất cả mở quản lý sự kiện. Cài đặt ở góc trên bên phải. Khi thay đổi giao diện, cập nhật bản tương tác trong `docs/mockups/index.html`, `docs/mockups/review.js` và xuất lại `docs/mockups/tong-quan.png` từ trang review.
 
-- **Hôm nay** hiển thị thứ, tháng, năm, ngày dương lớn, ngày âm kèm chữ “nhuận” khi cần, Can Chi và ngày lễ. Vuốt ngang từng ngày. Nút Hôm nay đặt lại ngày đang chọn. Thêm thông tin P1 khi có dữ liệu.
+- **Thẻ ngày** hiển thị thứ, ngày dương lớn, ngày âm kèm chữ “nhuận” khi cần, Can Chi và ngày lễ khi có dữ liệu. Chạm thẻ để xem chi tiết. Vuốt ngang chuyển tháng. Nút Hôm nay đặt lại ngày đang chọn.
 - **Lịch tháng** bắt đầu tuần từ thứ Hai theo mặc định đề xuất. Ngày âm nhỏ dưới ngày dương. Hiển thị cả tháng âm ở mùng 1. Phân biệt hôm nay và ngày đang chọn. Đánh dấu Chủ nhật, ngày lễ và sau này là ngày có sự kiện. Hỗ trợ chọn nhanh tháng, năm và chặn điều hướng vượt miền.
 - **Tiện ích** ưu tiên chuyển đổi hai chiều. Chỉ hiện lựa chọn nhuận khi hợp lệ. Bổ sung tra cứu ngày lễ, khoảng cách giữa hai ngày, cộng trừ ngày và đếm ngược Tết. Khi đúng mùng 1 Tết hiển thị “Hôm nay là Tết”.
 - **Ngày lễ** lưu JSON cục bộ gồm mã, tên bản địa hóa, loại lịch, ngày, tháng, quy tắc nhuận. Phân biệt ngày lễ với lịch nghỉ bù được công bố theo năm.
@@ -205,3 +205,4 @@ Sự kiện chuyển sang Room 2.7.2 với nhập ghi chú cũ lúc tạo DB, th
 Tab Lịch tổng hợp có thẻ ngày, lưới tháng, thêm sự kiện theo ngày và tối đa 5 sự kiện sắp tới. Widget dùng OPEN_TODAY. Build, lint, 2 test app và tác vụ 4 test lõi đạt. Đã cài và mở trên Xiaomi Android 16, máy khóa nên chưa kiểm tra trực quan các thao tác.
 Phương án C thay thế điều hướng ba tab ở mục 6. Lịch là màn chính, Đổi ngày và Tiện ích mở bảng dưới lưới, Xem tất cả mở quản lý sự kiện. Chạm sự kiện để xem, sửa hoặc xác nhận xóa. Build debug, lint và tác vụ test app/lõi đạt. Xiaomi Android 16 cài và khởi động lạnh thành công trong 810 ms. Chưa xác minh thao tác trên màn hình khóa.
 Nhánh main đã có README hướng dẫn sử dụng và APK debug 0.1 tại apk/lich-am-duong-0.1-debug.apk. Đã chạy lại 6 test JVM, lint, assembleDebug và xác minh chữ ký v2 bằng apksigner. Chưa chạy lại test thiết bị trong lần đóng gói này.
+Đã đồng bộ mockup phương án C với giao diện hiện tại và xuất PNG từ Chrome. Đã thử chọn ngày, thêm/sửa/xóa sự kiện mẫu, đổi âm sang dương, theme tối và màu chữ widget, kiểm tra chiều rộng 360 px. Bản mẫu chỉ minh họa tháng 12/2026. Không chạy Gradle trong phiên chỉnh tài liệu.

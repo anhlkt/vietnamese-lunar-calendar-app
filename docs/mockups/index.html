@@ -1,30 +1,109 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="vi">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lịch Âm Dương · Mockup</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lịch Âm Dương Việt Nam · Bản xem trước</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f4ef;color:#262420;font:16px/1.5 system-ui,sans-serif}main{max-width:1140px;margin:auto;padding:40px 20px}h1,h2,h3,p{margin:0}header,section{margin-bottom:36px}header small,.label{color:#964032;font-weight:650}.overview{width:100%;display:block;border-radius:16px;margin-top:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}.panel{background:white;border-radius:24px;padding:24px;margin-top:12px;border:1px solid #dfdcd5}label{display:block;font-weight:600;margin:16px 0 5px}input,select,button{font:inherit}input,select{padding:9px 12px;width:100%;border:1px solid #97918b;border-radius:9px;background:white;color:inherit}button{background:#ae372b;color:white;padding:11px 18px;border:0;border-radius:24px;cursor:pointer;margin-top:18px;font-weight:650}.date{background:#fbefe9;padding:15px;border-radius:12px;margin-top:12px}.home{background:linear-gradient(145deg,#384d49,#7b8273 60%,#b9ad94);padding:26px 18px;border-radius:24px;margin-top:12px;color:white}.widget{width:min(100%,280px);background:#fffaf5;color:#25201e;border-radius:22px;padding:16px 18px;box-shadow:0 4px 16px #14252033}.wide{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:92px}.square{width:190px;min-height:182px}.clock{font:600 38px/1.15 system-ui;letter-spacing:-2px}.square .clock{font-size:44px}.lunar{color:#a23227;font-weight:650}.home h3{margin:14px 0 6px;font-size:14px}.home h3:first-child{margin-top:0}.meta{font-size:14px}.rule{border-top:1px solid #e5d8ce;margin:10px 0}.note{font-size:14px;color:#5d5953;margin-top:12px}dialog{border:0;border-radius:20px;padding:24px;max-width:min(380px,92vw)}dialog::backdrop{background:#25211d66}dialog h3{margin:14px 0 6px}a{color:#933529}button:focus-visible{outline:3px solid #235f91;outline-offset:3px}
+*{box-sizing:border-box}body{margin:0;background:#eeeae5;color:#241f1e;font:15px/1.4 "Segoe UI",sans-serif}
+main{max-width:1280px;margin:auto;padding:24px}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{margin-bottom:22px}h1,h2,h3,p{margin:0}h1{font-size:26px}h2{font-size:18px}h3{font-size:16px}
+small,header p{color:#675d57}a{color:#962a20}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.phone,dialog{--bg:#fff;--fg:#241f1e;--accent:#b63627;--soft:#fbe9e5;--line:#e8e0dd;--bar:#b63627;background:var(--bg);color:var(--fg);border:0;border-radius:22px;overflow:hidden;box-shadow:0 6px 24px #3d2d2012}
+.dark :is(.phone,dialog){--bg:#14242e;--fg:#f6f1ea;--accent:#ffb79a;--soft:#46322f;--line:#41525a;--bar:#172a35}
+nav{background:var(--bar);color:white;padding:10px 14px;min-height:62px}
+button,input,select,textarea{font:inherit;color:inherit}button{border:0;background:transparent;cursor:pointer;padding:8px 10px;border-radius:22px;font-weight:600;color:var(--accent)}
+button:hover{box-shadow:inset 0 0 0 2px currentColor}nav button{color:white}nav .today{border:1px solid #ffffffad;padding:7px 14px}nav button:last-child{font-size:22px;padding:0 6px}
+.content{padding:12px;display:grid;gap:10px}
+.hero{border-radius:18px;background:linear-gradient(90deg,#ffecd6,#ffecd6ea 55%,#ffecd620),url(../../app/src/main/res/drawable-nodpi/landscape_day.webp) center bottom/cover;display:flex;align-items:center;gap:20px;min-height:116px;padding:12px 18px;text-align:left;color:var(--fg);font-weight:400}
+.dark .hero{background:linear-gradient(90deg,#132733,#132733ea 55%,#13273340),url(../../app/src/main/res/drawable-nodpi/landscape_night.webp) center bottom/cover}
+.hero strong{font-size:56px;color:var(--accent)}.hero b{font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.grid>*{text-align:center;border-radius:0;padding:4px 0;box-shadow:inset 0 0 0 .5px var(--line);color:var(--fg)}
+.grid span{background:var(--soft);font-size:13px;padding:7px 0}.grid button{font-size:17px;position:relative;min-height:50px}
+.grid>*:nth-child(7n){color:var(--accent)}.grid small{display:block;font-size:11px;color:inherit;font-weight:400}
+.grid .active,.primary{background:#b63627;color:white}.grid .now{outline:2px solid var(--accent);outline-offset:-2px}
+.grid .marked:after{content:"";position:absolute;bottom:2px;left:46%;background:currentColor;width:4px;height:4px;border-radius:50%}
+.actions>*{flex:1;border:1px solid var(--line)}.soft,.actions button:first-child{background:var(--soft)}
+.card{border:1px solid var(--line);border-radius:15px;padding:14px;display:grid;gap:10px}
+.sheet{background:var(--bg);padding:16px;display:grid;gap:12px;border-radius:22px 22px 0 0}
+.sheet:before{content:"";width:34px;height:4px;background:#938985;border-radius:6px;margin:0 auto 6px}
+input:not([type=checkbox]),select,textarea{background:var(--bg);width:100%;border:1px solid #998e89;border-radius:10px;padding:11px}
+input[type=checkbox]{accent-color:#b63627;width:18px;height:18px}
+.result{padding:14px;background:var(--soft);border-radius:14px;color:var(--accent);font-weight:600}
+.item{display:flex;justify-content:space-between;width:100%;text-align:left;padding:7px 0;color:var(--fg);gap:8px}
+.item em{color:var(--accent);font-style:normal;white-space:nowrap}hr{border:none;border-top:1px solid var(--line);width:100%;margin:0}
+.wall{background:linear-gradient(135deg,#abaca3,#455663 68%,#27303b);padding:16px;display:grid;gap:13px;justify-items:center;color:white}
+.widgets{display:flex;align-items:center;justify-content:space-evenly;width:100%;gap:6px;flex-wrap:wrap}
+.widget{width:150px;border-radius:17px;padding:8px;background:#fffaf5;color:#812e24;text-align:center;display:grid;align-content:center;line-height:1.2}
+.widget strong{font-size:32px;font-weight:inherit}.wide{width:180px;text-align:left;min-height:86px}.wide strong{font-size:29px}.square{min-height:148px}.tall{min-height:210px;font-size:17px}.tall strong{font-size:39px;margin-bottom:10px}
+.wall.bold .widget{font-weight:700}.wall.white .widget{color:white;background:#182026}.wall.black .widget{color:black}
+.wall.clear .widget{background:transparent;color:white;text-shadow:0 1px 3px #101010}.wall.clear.black .widget{color:black;text-shadow:none}
+.wall.clear.contrast .widget{background:#182026b8}.wall.clear.contrast.black .widget{background:#ffffffb8}
+figcaption{text-align:center;font-size:13px;margin-bottom:6px}figure{margin:0}
+dialog{width:min(410px,94vw);padding:18px;max-height:92vh;overflow:auto}dialog::backdrop{background:#12161988}dialog form{display:grid;gap:12px}
+[hidden]{display:none!important}footer{margin-top:18px;color:#675d57;font-size:13px}
+@media(max-width:1000px){.board{grid-template-columns:1fr;max-width:430px;margin:auto}main{padding:12px}header{flex-wrap:wrap}h1{font-size:22px}}
 </style>
 <main>
-<header><small>Lịch Âm Dương Việt Nam</small><h1>Mockup ứng dụng Android</h1></header>
-<section><h2>Hôm nay · Lịch tháng · Tiện ích</h2><a href="tong-quan.png"><img class="overview" src="tong-quan.png" alt="Ba màn hình Hôm nay, Lịch tháng và Tiện ích. Mở ảnh để xem kích thước gốc."></a></section>
-<div class="grid">
-<section><h2>Thêm vào Google Calendar</h2><form class="panel" id="eventForm"><span class="label">Chi tiết ngày</span><h3>Thứ Ba, 17 tháng 2</h3><div class="date"><strong>Mùng 1 tháng Giêng</strong><br>Năm Bính Ngọ · Tết Nguyên Đán</div><label for="title">Tên sự kiện</label><input id="title" value="Chúc Tết gia đình" required maxlength="100"><label for="when">Thời gian</label><select id="when"><option>Cả ngày</option><option>09:00 – 10:00 (UTC+7)</option></select><button>Mở Google Calendar ↗</button></form><p class="note">Bấm để xem bước xác nhận lưu trong bản mô phỏng.</p></section>
-<section><h2>Widget màn hình chính</h2><div class="home"><h3>2 × 1</h3><div class="widget wide"><strong class="clock">14:35</strong><div><strong>17/02/2026</strong><br><span class="lunar">1/1 âm lịch</span></div></div><h3>2 × 2</h3><div class="widget square"><strong class="clock">14:35</strong><div>Thứ Ba, 17/02</div><div class="rule"></div><div class="lunar">Mùng 1 tháng Giêng</div><div class="meta">Năm Bính Ngọ</div></div></div><p class="note">Giờ mẫu theo thiết bị, định dạng 24 giờ. Ngày lịch tính theo UTC+7. Khi thiết bị ở múi giờ khác, phần ngày có nhãn “Lịch VN”.</p></section>
+<header><div><h1>Lịch Âm Dương Việt Nam</h1><p>Bản xem trước · Dữ liệu mẫu ngày 15/12/2026</p></div><a href="tong-quan.png">Xem ảnh tổng quan</a></header>
+<div class="board">
+<section class="phone">
+<nav><h2>Tháng 12, 2026</h2><button class="today" onclick="choose(15)">Hôm nay</button><button onclick="settings.scrollIntoView()" aria-label="Cài đặt">⚙</button></nav>
+<div class="content">
+<button class="hero" id="banner" onclick="detail.showModal()"></button>
+<div class="row"><span>‹</span><h2>Tháng 12, 2026</h2><span>›</span></div>
+<div class="grid" id="grid"></div>
+<div class="row actions"><button onclick="showTool('convert')">⇄ Đổi ngày</button><button onclick="showTool('tools')">Tiện ích</button></div>
+<div class="row"><h3>Sự kiện trong ngày</h3><button class="soft" onclick="edit()" aria-label="Thêm sự kiện">＋</button></div>
+<div id="daily"></div><hr>
+<div class="row"><h3>Sắp tới</h3><button onclick="showTool('events')">Xem tất cả ›</button></div>
+<div id="upcoming"></div>
+</div></section>
+<section class="phone" id="aux">
+<nav><h2 id="heading">Sự kiện</h2><button onclick="settings.scrollIntoView()" aria-label="Cài đặt">⚙</button></nav>
+<div class="content" id="events">
+<button class="primary" onclick="edit()">＋ Thêm sự kiện</button>
+<input type="search" id="search" placeholder="Tìm tên hoặc ghi chú" oninput="render()">
+<div class="row"><button id="all" onclick="filter(false)">Tất cả</button><button id="filterDate" onclick="filter(true)"></button></div>
+<div id="list" class="content"></div>
 </div>
-<section><h2>Thiết lập widget trên Xiaomi</h2>
-<div class="panel"><h3>Cho phép Lịch Âm Dương hoạt động nền</h3>
-<p>Khi mở ứng dụng lần đầu trên Xiaomi, hãy cho phép Lịch Âm Dương hoạt động nền để hỗ trợ cập nhật widget sau khi khóa máy. Chọn “Mở cài đặt” hoặc “Để sau”.</p>
-<details><summary>Hướng dẫn cài đặt pin</summary><ol><li>Mở thông tin ứng dụng Lịch Âm Dương, chọn mục Pin hoặc Tiết kiệm pin.</li><li>Chọn <strong>Không hạn chế</strong> cho ứng dụng.</li><li>Nếu máy có mục <strong>Tự khởi chạy</strong>, bật mục này cho Lịch Âm Dương.</li></ol><p class="note">Tên mục có thể khác giữa các phiên bản MIUI và HyperOS. Bạn có thể thiết lập sau từ Cài đặt trong ứng dụng.</p></details>
-</div></section></main>
-<dialog id="preview"><small>Bản mô phỏng · Google Calendar</small><h3 id="eventTitle"></h3><p>Thứ Ba, 17 tháng 2 năm 2026</p><p id="eventTime"></p><form method="dialog"><button>Quay lại mockup</button></form></dialog>
-<script>
-document.querySelector('#eventForm').addEventListener('submit',event=>{
-  event.preventDefault();
-  document.querySelector('#eventTitle').textContent=document.querySelector('#title').value;
-  document.querySelector('#eventTime').textContent=document.querySelector('#when').value;
-  document.querySelector('#preview').showModal();
-});
-</script>
+<div class="sheet" id="convert">
+<h2>⇄ Đổi ngày</h2>
+<div class="row"><button class="primary" id="forward" onclick="direction(false)">Dương sang âm</button><button id="reverse" onclick="direction(true)">Âm sang dương</button></div>
+<label id="inputLabel" for="dayInput">Nhập ngày dương lịch</label>
+<select id="dayInput" onchange="choose(Number(this.value))"></select>
+<div class="result" id="output"></div>
+</div>
+<div class="sheet" id="tools" hidden><h2>Tiện ích</h2>
+<button onclick="calc(0)">Khoảng cách giữa hai ngày</button><button onclick="calc(1)">Cộng hoặc trừ ngày</button>
+<div id="calculation"></div></div>
+</section>
+<section class="phone" id="settings">
+<nav><h2>Cài đặt</h2><button onclick="window.scrollTo(0,0)">Xong</button></nav>
+<div class="content">
+<label class="row">Giao diện<select id="theme" style="width:58%" onchange="applyTheme()"><option>Sáng</option><option>Tối</option><option>Theo hệ thống</option></select></label>
+<hr><h3>Widget màn hình chính</h3>
+<label class="row">Nền trong suốt<input id="clearBg" type="checkbox" onchange="updateWidgets()"></label>
+<label class="row" id="backing" hidden>Lót nền tương phản<input id="contrast" checked type="checkbox" onchange="updateWidgets()"></label>
+<label class="row">Chữ đậm<input id="bold" type="checkbox" onchange="updateWidgets()"></label>
+<label class="row">Màu chữ<select id="ink" style="width:58%" onchange="updateWidgets()"><option>Tự động</option><option>Đen</option><option>Trắng</option></select></label>
+<details><summary>Cho phép hoạt động nền</summary>Trên Xiaomi, chọn Không hạn chế trong cài đặt pin của ứng dụng và bật Tự khởi chạy nếu có.</details>
+</div>
+<div class="wall" id="wall">
+<figure><figcaption>2×1</figcaption><div class="widget wide"><strong>14:35</strong>15/12/2026<br>Âm 7/11/2026</div></figure>
+<div class="widgets"><figure><figcaption>2×2</figcaption><div class="widget square"><strong>14:35</strong>Th 3, 15/12<br>Âm 7/11/2026</div></figure>
+<figure><figcaption>2×3</figcaption><div class="widget tall"><strong>14:35</strong>Thứ Ba<br>15/12/2026<br><br>Âm 7/11/2026</div></figure></div>
+</div></section>
+</div>
+<footer>Bản mẫu giới hạn trong tháng 12/2026. Các màn hình phụ được đặt cạnh nhau để đối chiếu. Thay đổi sự kiện chỉ có hiệu lực đến khi tải lại trang.</footer>
+</main>
+<dialog id="detail"><form method="dialog"><h2 id="detailDate"></h2><div id="detailText"></div><button class="primary">Xong</button></form></dialog>
+<dialog id="editor"><form id="eventForm"><h2 id="formTitle"></h2><input id="titleField" required placeholder="Tên sự kiện">
+<select id="kind"><option>Khác</option><option>Sinh nhật</option><option>Ngày giỗ</option><option>Ghi chú</option></select>
+<select id="calendarType" onchange="eventDates()"><option>Dương lịch</option><option>Âm lịch</option></select>
+<select id="eventDate"></select><textarea id="note" placeholder="Ghi chú"></textarea>
+<div class="row"><button type="button" onclick="editor.close()">Hủy</button><button class="primary">Lưu</button></div></form></dialog>
+<script src="review.js"></script>
 </html>
