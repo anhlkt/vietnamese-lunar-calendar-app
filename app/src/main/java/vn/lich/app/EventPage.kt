@@ -62,6 +62,7 @@ internal fun EventPage(date: LocalDate, today: LocalDate, events: List<CalendarE
                     if (remaining == 0L) Text(stringResource(R.string.today))
                     if (remaining > 0) Text(stringResource(R.string.in_days, remaining))
                     if (event.description.isNotEmpty()) Text(event.description)
+                    GoogleCalendarButton(event.date, event.title, event.description)
                     Row(Modifier.align(Alignment.End)) {
                         TextButton(onClick = { editing = event.id }) { Text(stringResource(R.string.edit)) }
                         TextButton(onClick = { deleting = event.id }) {
@@ -175,6 +176,7 @@ internal fun EventEditor(event: CalendarEvent?, initial: LocalDate, busy: Boolea
                     Text(context.lunarLabel(day))
                 }
                 OutlinedTextField(description, { description = it }, label = { Text(stringResource(R.string.event_note)) })
+                GoogleCalendarButton(result, title, description)
             }
         },
         confirmButton = {

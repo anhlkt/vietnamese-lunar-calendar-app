@@ -88,4 +88,13 @@
     <string name="offset_days">Add or subtract days</string>
     <string name="day_delta">Days, e.g. +7 or -7</string>
     <string name="day_count">%1$d days</string>
+    <string name="google_add">Add to Google Calendar</string>
+    <string name="google_open">Open Google Calendar</string>
+    <string name="all_day">All day</string>
+    <string name="time_start">Start</string>
+    <string name="time_end">End</string>
+    <string name="next_day_end">Ends the following day</string>
+    <string name="equal_times">Choose different start and end times.</string>
+    <string name="google_copy">Save in Google Calendar to create a separate copy for this date. Later changes stay in each app. To keep a local copy, save in Vietnamese Lunar Calendar.</string>
+    <string name="google_missing">Unable to open Google Calendar. Check that it is installed and enabled.</string>
 </resources>

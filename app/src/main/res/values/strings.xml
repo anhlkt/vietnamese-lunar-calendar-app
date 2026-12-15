@@ -88,4 +88,13 @@
     <string name="offset_days">Cộng hoặc trừ ngày</string>
     <string name="day_delta">Số ngày, ví dụ +7 hoặc -7</string>
     <string name="day_count">%1$d ngày</string>
+    <string name="google_add">Thêm vào Google Calendar</string>
+    <string name="google_open">Mở Google Calendar</string>
+    <string name="all_day">Cả ngày</string>
+    <string name="time_start">Bắt đầu</string>
+    <string name="time_end">Kết thúc</string>
+    <string name="next_day_end">Kết thúc vào ngày hôm sau</string>
+    <string name="equal_times">Chọn hai giờ khác nhau.</string>
+    <string name="google_copy">Nhấn Lưu trong Google Calendar để tạo bản sao cho lần này. Thay đổi sau đó chỉ áp dụng trong từng ứng dụng. Để lưu trên máy, nhấn Lưu trong Lịch Âm Dương.</string>
+    <string name="google_missing">Không mở được Google Calendar. Hãy kiểm tra ứng dụng đã được cài và bật trên máy.</string>
 </resources>

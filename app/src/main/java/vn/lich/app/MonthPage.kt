@@ -153,6 +153,7 @@ internal fun MonthPage(date: LocalDate, today: LocalDate, scroll: ScrollState, e
                     scope.launch { scroll.animateScrollTo(0) }
                 }) { Text(event.date.format(numericDate) + " · " + context.lunarLabel(event.date)) }
                 Text(event.description)
+                GoogleCalendarButton(event.date, event.title, event.description)
             } },
             confirmButton = { Button(onClick = { viewing = null; editing = event.id }) { Text(stringResource(R.string.edit)) } },
             dismissButton = { TextButton(onClick = { viewing = null; deleting = event.id }) {

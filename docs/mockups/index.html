@@ -105,5 +105,17 @@ dialog{width:min(410px,94vw);padding:18px;max-height:92vh;overflow:auto}dialog::
 <select id="calendarType" onchange="eventDates()"><option>Dương lịch</option><option>Âm lịch</option></select>
 <select id="eventDate"></select><textarea id="note" placeholder="Ghi chú"></textarea>
 <div class="row"><button type="button" onclick="editor.close()">Hủy</button><button class="primary">Lưu</button></div></form></dialog>
+<dialog id="googlePreview">
+<form method="dialog">
+<h2>Google Calendar</h2>
+<strong id="googleTitle"></strong><div id="googleDate"></div><div id="googleNote"></div>
+<label><input type="checkbox" id="allDay" checked onchange="refreshTimes()"> Cả ngày</label>
+<div id="times" hidden>
+<label>Bắt đầu (UTC+7)<input type="time" id="startTime" value="09:00" onchange="refreshTimes()"></label>
+<label>Kết thúc (UTC+7)<input type="time" id="endTime" value="10:00" onchange="refreshTimes()"></label>
+<p id="timeHint"></p></div>
+<p>Trong ứng dụng Android, nhấn Lưu trong Google Calendar để tạo bản sao riêng cho lần này.</p>
+<button class="primary" id="previewDone">Đóng bản mô phỏng</button>
+</form></dialog>
 <script src="review.js"></script>
 </html>

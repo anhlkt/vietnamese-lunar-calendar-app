@@ -1,8 +1,8 @@
-﻿# Lịch Âm Dương Việt Nam
+# Lịch Âm Dương Việt Nam
 
 Tra ngày âm, đổi ngày hai chiều và theo dõi sự kiện cá nhân trên Android. Ứng dụng hoạt động **offline**, lưu sự kiện trên thiết bị và dùng giờ Việt Nam (UTC+7) để xác định ngày lịch.
 
-**[Tải APK 0.1 cho Android](https://github.com/anhlkt/vietnamese-lunar-calendar-app/raw/refs/heads/main/apk/lich-am-duong-0.1-debug.apk)** · Bản thử nghiệm debug · 9,43 MB · Android 8.0 trở lên
+**[Tải APK 0.1 cho Android](https://github.com/anhlkt/vietnamese-lunar-calendar-app/raw/refs/heads/main/apk/lich-am-duong-0.1-debug.apk)** · Bản thử nghiệm debug · 9,45 MB · Android 8.0 trở lên
 
 ## Cài đặt
 
@@ -17,7 +17,7 @@ Nếu Android báo xung đột chữ ký, hãy giữ bản đã cài để bảo
 
 - Tệp [lich-am-duong-0.1-debug.apk](apk/lich-am-duong-0.1-debug.apk)
 - Mã ứng dụng `vn.lich.app`
-- SHA-256 `99376795610BD77B28628324C8DC4673EF94CB15997385A56BC39D993406F01A`
+- SHA-256 `41BEF56ABA1DC45CC162C99F58F226779E72CB7CEE2CFD70F1D008C9E070282B`
 
 </details>
 
@@ -33,7 +33,13 @@ Nếu Android báo xung đột chữ ký, hãy giữ bản đã cài để bảo
 | Quản lý sự kiện | Chạm sự kiện để sửa hoặc xóa. Chọn **Xem tất cả** cạnh **Sắp tới** để tìm theo tên, ghi chú hoặc lọc theo ngày. |
 | Đổi giao diện | Chạm bánh răng ở góc trên bên phải để chọn sáng, tối hoặc theo hệ thống. |
 
-Màn hình chính đếm ngược tối đa 5 sự kiện sắp tới. Phiên bản 0.1 lưu sự kiện theo từng lần. Lịch lặp, thông báo nhắc và đồng bộ Google Calendar thuộc kế hoạch phát triển tiếp theo.
+Màn hình chính đếm ngược tối đa 5 sự kiện sắp tới. Phiên bản 0.1 lưu sự kiện theo từng lần. Lịch lặp và thông báo nhắc thuộc kế hoạch phát triển tiếp theo.
+
+## Thêm sự kiện vào Google Calendar
+
+Mở một sự kiện hoặc nhập tên và ngày trong biểu mẫu tạo sự kiện. Chọn **Thêm vào Google Calendar** → **Cả ngày** hoặc chọn giờ bắt đầu và kết thúc theo UTC+7. Nếu giờ kết thúc sớm hơn giờ bắt đầu, sự kiện kết thúc vào ngày hôm sau.
+
+Nhấn **Mở Google Calendar**, kiểm tra tài khoản, ngày giờ, tên và ghi chú rồi nhấn **Lưu** trong Google Calendar. Cần cài và bật Google Calendar trên điện thoại. Ngày âm được chuyển sang ngày dương tương ứng cho một lần diễn ra. Mỗi lần xác nhận tạo một bản sao độc lập. Nếu muốn lưu cả trong Lịch Âm Dương, quay lại biểu mẫu và nhấn **Lưu**. Hai ứng dụng quản lý các lần sửa và xóa riêng.
 
 ## Widget màn hình chính
 

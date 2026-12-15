@@ -76,7 +76,8 @@ function render() {
         render();
       }
     }));
-    card.append(title,solar(event.day)+' · Âm '+lunar(event.day)+'/2026',actions);
+    card.append(title,solar(event.day)+' · Âm '+lunar(event.day)+'/2026',
+      button('Thêm vào Google Calendar',()=>previewGoogle(event)),actions);
     get('list').append(card);
   }
   if(!get('list').childElementCount) get('list').textContent='Chưa có sự kiện phù hợp';
@@ -143,4 +144,25 @@ function updateWidgets() {
   get('wall').className=['wall',get('clearBg').checked?'clear':'',get('contrast').checked?'contrast':'',
     get('bold').checked?'bold':'',['','black','white'][get('ink').selectedIndex]].join(' ');
 }
+function previewGoogle(event) {
+  get('googleTitle').textContent=event.title;
+  get('googleDate').textContent=solar(event.day)+' · Âm '+lunar(event.day)+'/2026';
+  get('googleNote').textContent=event.note;
+  get('allDay').checked=true;
+  refreshTimes();
+  get('googlePreview').showModal();
+}
+function refreshTimes() {
+  const start=get('startTime').value, end=get('endTime').value;
+  get('times').hidden=get('allDay').checked;
+  const invalid=!start || !end || start===end;
+  get('timeHint').textContent=invalid?'Chọn hai giờ khác nhau.':end<start?'Kết thúc vào ngày hôm sau':'';
+  get('previewDone').disabled=false;
+}
+const exportDraft=button('Thêm vào Google Calendar',()=>{
+  if(get('titleField').reportValidity()) previewGoogle({title:get('titleField').value,
+    day:Number(get('eventDate').value),note:get('note').value});
+});
+exportDraft.type='button';
+get('note').after(exportDraft);
 choose(15);
