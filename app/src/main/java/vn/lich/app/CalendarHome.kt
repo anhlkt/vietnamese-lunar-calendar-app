@@ -154,6 +154,7 @@ fun CalendarHome(today: LocalDate, xiaomi: Boolean, backgroundSettings: () -> Un
                     }
                 }
                 HorizontalDivider(Modifier.padding(vertical = 8.dp))
+                ReminderSetting()
                 WidgetAppearanceSettings()
                 if (xiaomi) TextButton(onClick = { settings = false; backgroundSettings() }) {
                     Text(stringResource(R.string.background_title))
@@ -171,11 +172,11 @@ private fun WidgetAppearanceSettings() {
         appearance = value
     }
     Text(stringResource(R.string.widget_settings), fontWeight = FontWeight.Bold)
-    WidgetToggle(R.string.widget_transparent, appearance.transparent) { update(appearance.copy(transparent = it)) }
-    if (appearance.transparent) WidgetToggle(R.string.widget_contrast, appearance.contrast) {
+    SettingsToggle(R.string.widget_transparent, appearance.transparent) { update(appearance.copy(transparent = it)) }
+    if (appearance.transparent) SettingsToggle(R.string.widget_contrast, appearance.contrast) {
         update(appearance.copy(contrast = it))
     }
-    WidgetToggle(R.string.widget_bold, appearance.bold) { update(appearance.copy(bold = it)) }
+    SettingsToggle(R.string.widget_bold, appearance.bold) { update(appearance.copy(bold = it)) }
     Text(stringResource(R.string.widget_ink), fontWeight = FontWeight.SemiBold)
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         WidgetInk.entries.forEach { ink ->
@@ -186,7 +187,7 @@ private fun WidgetAppearanceSettings() {
 }
 
 @Composable
-private fun WidgetToggle(label: Int, checked: Boolean, change: (Boolean) -> Unit) {
+internal fun SettingsToggle(label: Int, checked: Boolean, change: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(value = checked, role = Role.Switch,
         onValueChange = change), verticalAlignment = Alignment.CenterVertically) {
         Text(stringResource(label), Modifier.weight(1f))

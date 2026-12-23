@@ -97,4 +97,10 @@
     <string name="equal_times">Choose different start and end times.</string>
     <string name="google_copy">Save in Google Calendar to create a separate copy for this date. Later changes stay in each app. To keep a local copy, save in Vietnamese Lunar Calendar.</string>
     <string name="google_missing">Unable to open Google Calendar. Check that it is installed and enabled.</string>
+    <string name="lunar_reminder">New moon and full moon reminders</string>
+    <string name="reminder_time">From 7 AM Vietnam time, including leap months.</string>
+    <string name="allow_reminder">Allow notifications in system settings</string>
+    <string name="new_moon_today">Today is lunar day 1</string>
+    <string name="full_moon_today">Today is lunar day 15</string>
+    <string name="open_calendar">Tap to view today’s calendar.</string>
 </resources>

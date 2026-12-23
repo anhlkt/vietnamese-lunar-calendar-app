@@ -84,6 +84,7 @@ dialog{width:min(410px,94vw);padding:18px;max-height:92vh;overflow:auto}dialog::
 <nav><h2>Cài đặt</h2><button onclick="window.scrollTo(0,0)">Xong</button></nav>
 <div class="content">
 <label class="row">Giao diện<select id="theme" style="width:58%" onchange="applyTheme()"><option>Sáng</option><option>Tối</option><option>Theo hệ thống</option></select></label>
+<label class="row">Nhắc mùng 1 và ngày rằm<input id="lunarReminder" type="checkbox"></label><small>Từ 7 giờ sáng theo giờ Việt Nam, kể cả tháng nhuận.</small>
 <hr><h3>Widget màn hình chính</h3>
 <label class="row">Nền trong suốt<input id="clearBg" type="checkbox" onchange="updateWidgets()"></label>
 <label class="row" id="backing" hidden>Lót nền tương phản<input id="contrast" checked type="checkbox" onchange="updateWidgets()"></label>

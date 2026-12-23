@@ -40,6 +40,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        if (LunarReminderReceiver.enabled(this)) LunarReminderReceiver.reconcile(this)
         today = vietnamToday(Clock.systemUTC())
         registerReceiver(dateChanges, IntentFilter().apply {
             addAction(Intent.ACTION_TIME_TICK)

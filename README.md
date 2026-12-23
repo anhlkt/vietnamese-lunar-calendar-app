@@ -2,7 +2,7 @@
 
 Tra ngày âm, đổi ngày hai chiều và theo dõi sự kiện cá nhân trên Android. Ứng dụng hoạt động **offline**, lưu sự kiện trên thiết bị và dùng giờ Việt Nam (UTC+7) để xác định ngày lịch.
 
-**[Tải APK 0.1 cho Android](https://github.com/anhlkt/vietnamese-lunar-calendar-app/raw/refs/heads/main/apk/lich-am-duong-0.1-debug.apk)** · Bản thử nghiệm debug · 9,45 MB · Android 8.0 trở lên
+**[Tải APK 0.1 cho Android](https://github.com/anhlkt/vietnamese-lunar-calendar-app/raw/refs/heads/main/apk/lich-am-duong-0.1-debug.apk)** · Bản thử nghiệm debug · 9,92 MB · Android 8.0 trở lên
 
 ## Cài đặt
 

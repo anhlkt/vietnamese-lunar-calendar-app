@@ -97,4 +97,10 @@
     <string name="equal_times">Chọn hai giờ khác nhau.</string>
     <string name="google_copy">Nhấn Lưu trong Google Calendar để tạo bản sao cho lần này. Thay đổi sau đó chỉ áp dụng trong từng ứng dụng. Để lưu trên máy, nhấn Lưu trong Lịch Âm Dương.</string>
     <string name="google_missing">Không mở được Google Calendar. Hãy kiểm tra ứng dụng đã được cài và bật trên máy.</string>
+    <string name="lunar_reminder">Nhắc mùng 1 và ngày rằm</string>
+    <string name="reminder_time">Từ 7 giờ sáng theo giờ Việt Nam, kể cả tháng nhuận.</string>
+    <string name="allow_reminder">Cho phép thông báo trong cài đặt hệ thống</string>
+    <string name="new_moon_today">Hôm nay là mùng 1 âm lịch</string>
+    <string name="full_moon_today">Hôm nay là ngày rằm (15 âm lịch)</string>
+    <string name="open_calendar">Chạm để xem lịch hôm nay.</string>
 </resources>

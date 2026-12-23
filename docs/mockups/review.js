@@ -166,3 +166,7 @@ const exportDraft=button('Thêm vào Google Calendar',()=>{
 exportDraft.type='button';
 get('note').after(exportDraft);
 choose(15);
+
+const reminderToggle = document.getElementById("lunarReminder");
+reminderToggle.checked = localStorage.getItem("lunarReminder") === "true";
+reminderToggle.onchange = () => localStorage.setItem("lunarReminder", String(reminderToggle.checked));
